@@ -1,0 +1,58 @@
+:root{
+    --bg:#0b3856;
+    --panel:rgba(255,255,255,.06);
+    --line:rgba(255,255,255,.10);
+    --text:#f4f7fb;
+    --muted:#cfe1f1;
+    --badge-red:#c73e45;
+    --badge-orange:#eb8a2f;
+    --badge-blue:#5a8ad6;
+    --ok:#4caf50;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans TC",sans-serif}
+.wrap{max-width:1280px;margin:0 auto}
+/* 頂部欄 */
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);background:#0c4469}
+.topbar h1{margin:0;font-size:30px;letter-spacing:.12em;font-weight:800}
+.clock{font-weight:700;opacity:.9}
+/* 表頭 */
+.thead{display:grid;grid-template-columns:140px 1fr 120px 140px 220px 220px 140px;gap:8px;background:var(--panel);padding:14px 18px;border-bottom:1px solid var(--line);font-weight:700;font-size:18px}
+/* 列 */
+.row{display:grid;grid-template-columns:140px 1fr 120px 140px 220px 220px 140px;gap:8px;align-items:center;padding:18px;border-bottom:1px solid var(--line);background:
+    linear-gradient(0deg,rgba(255,255,255,.03),rgba(255,255,255,.03))}
+.row:nth-child(odd){background:transparent}
+.time{font-size:38px;font-weight:900}
+.ship{font-size:34px;font-weight:800;letter-spacing:.04em}
+.pier,.eta{font-size:32px;font-weight:900}
+.comfort{display:flex;flex-direction:column;gap:8px}
+.wx{display:flex;align-items:center;gap:12px;background:rgba(0,0,0,.18);padding:14px;border-radius:12px}
+.wx .icon{font-size:28px;line-height:1}
+.wx .nums{display:flex;flex-direction:column;line-height:1.35}
+.wx b{font-size:26px}
+.status{text-align:center}
+/* 徽章 */
+.badge{display:inline-block;padding:6px 12px;border-radius:10px;font-weight:900}
+.b-red{background:var(--badge-red)}
+.b-orange{background:var(--badge-orange)}
+.b-blue{background:var(--badge-blue)}
+.b-ok{background:var(--ok)}
+/* 下面提醒區 */
+.notices{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;padding:18px}
+.pill{display:flex;align-items:center;gap:10px;background:#6c7a86;opacity:.95;padding:12px 14px;border-radius:12px;font-weight:700}
+.pill small{opacity:.95}
+.alertbar{display:flex;align-items:center;gap:14px;padding:0 18px 20px}
+.stamp{background:#d25050;color:#fff;font-weight:900;border-radius:10px;padding:10px 12px}
+.board{flex:1;background:#6c7a86;padding:12px 14px;border-radius:12px;font-weight:800}
+/* RWD */
+@media (max-width:1100px){
+    .thead,.row{grid-template-columns:110px 1fr 90px 110px 200px 200px 120px}
+    .ship{font-size:28px}
+}
+@media (max-width:860px){
+    .thead{display:none}
+    .row{grid-template-columns:1fr 1fr}
+    .time,.pier,.eta{font-size:28px}
+    .comfort,.wx,.status{grid-column:1 / -1}
+    .notices{grid-template-columns:1fr}
+}

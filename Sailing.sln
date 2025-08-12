@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sailing", "Sailing.csproj", "{51E3DD3A-9CB3-0F48-EC05-2F4A3811606F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{51E3DD3A-9CB3-0F48-EC05-2F4A3811606F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{51E3DD3A-9CB3-0F48-EC05-2F4A3811606F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{51E3DD3A-9CB3-0F48-EC05-2F4A3811606F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{51E3DD3A-9CB3-0F48-EC05-2F4A3811606F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {4AA8E54C-EA53-4EF0-B1D6-D764B5CDC788}
+	EndGlobalSection
+EndGlobal

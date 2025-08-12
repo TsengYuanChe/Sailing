@@ -1,0 +1,81 @@
+@model List<SailingMvc.Models.SailingSchedule>
+@{
+    ViewData["Title"] = "布袋港 藍色公路氣象台";
+    string updatedTime = DateTime.Now.ToString("HH:mm");
+
+    string ComfortBadgeClass(string comfort)
+        => comfort?.Contains("大") == true ? "b-red"
+         : comfort?.Contains("些微") == true ? "b-blue"
+         : "b-orange";
+
+    string WeatherIcon(string w)
+        => (w ?? "").Contains("晴") ? "☀️" : "🌧️";
+
+    string StatusBadgeClass(string status)
+        => status == "開航" ? "b-ok" : "b-red";
+}
+<link rel="stylesheet" href="~/css/sailing.css" asp-append-version="true" />
+
+<div class="wrap">
+  <!-- 頂部 -->
+  <div class="topbar">
+    <h1 id="title">@ViewData["Title"]</h1>
+    <div class="clock">更新：<span id="updated">@updatedTime</span></div>
+  </div>
+
+  <!-- 表頭 -->
+  <div class="thead">
+    <div>預定出發</div>
+    <div>船名</div>
+    <div>碼頭</div>
+    <div>預定抵達</div>
+    <div>航行舒適度</div>
+    <div>馬公天氣</div>
+    <div>開航狀態</div>
+  </div>
+
+  <!-- 列表 -->
+  <div id="list">
+    @foreach (var it in Model)
+    {
+      <div class="row">
+        <div class="time">@it.DepartTime</div>
+        <div class="ship">@it.ShipName</div>
+        <div class="pier">@it.Pier</div>
+        <div class="eta">@it.ETA</div>
+
+        <div class="comfort">
+          <span class="badge @(ComfortBadgeClass(it.Comfort))">@it.Comfort</span>
+          <span style="opacity:.9">@it.Wind　@it.Wave</span>
+        </div>
+
+        <div class="wx">
+          <div class="icon">@WeatherIcon(it.Weather)</div>
+          <div class="nums">
+            <b>@it.Temp</b>
+            <span>能見度 @it.Visibility</span>
+          </div>
+        </div>
+
+        <div class="status">
+          <span class="badge @(StatusBadgeClass(it.Status))">@it.Status</span><br/>
+          @if (it.Status == "可能停航")
+          {
+            <small style="opacity:.9">風級7級 已達管制標準</small>
+          }
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- 提醒 -->
+  <div class="notices">
+    <div class="pill">⏰ <small>抵達時間受海象因素延遲</small></div>
+    <div class="pill">💊 <small>因風浪搖晃，建議準備暈船藥</small></div>
+    <div class="pill">⚠️ <small>下雨機率高，小心甲板濕滑</small></div>
+  </div>
+  <div class="alertbar">
+    <div class="stamp">可能停航</div>
+    <div class="board">請隨時注意現場廣播與看板</div>
+  </div>
+</div>
